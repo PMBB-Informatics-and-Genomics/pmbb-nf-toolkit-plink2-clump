@@ -1,0 +1,17 @@
+[
+  {"path": "Summary/all_clumps.csv", "format": "csv", "columns": ["Lead_SNP", "#CHROM", "POS", "P", "TOTAL", "NONSIG", "S0.05", "S0.01", "S0.001", "S0.0001", "SP2", "Lead_SNP_Input_ID", "MIN_POS", "MAX_POS", "ANALYSIS"], "when": "at least one analysis has a variant below clump_p1"},
+  {"path": "Summary/all_loci.csv", "format": "csv", "columns": ["Lead_SNP", "#CHROM", "POS", "P", "TOTAL", "NONSIG", "S0.05", "S0.01", "S0.001", "S0.0001", "SP2", "Lead_SNP_Input_ID", "MIN_POS", "MAX_POS", "ANALYSIS"], "when": "at least one analysis has a variant below clump_p1"},
+  {"path": "Summary/all_analysis_chr_min_pvals.csv", "format": "csv", "columns": ["ANALYSIS", "CHR", "MIN_P", "Run Clump"], "when": "always"},
+  {"path": "Summary/all_clumps.gwas_catalog_overlap.csv", "format": "csv", "columns": ["Lead_SNP", "CHR", "BP", "P", "TOTAL", "NONSIG", "S0.05", "S0.01", "S0.001", "S0.0001", "SP2", "Lead_SNP_Input_ID", "MIN_POS", "MAX_POS", "ANALYSIS", "Lead_SNP_Match_With_Previosuly_Known", "Region_Overlap_With_Previously_Known", "Lead_SNP_Matches_JSON", "Region_Overlap_Matches_JSON", "Lead_SNP_Match_In_Traits_Of_Interest", "Region_Overlap_Match_In_Traits_Of_Interest"], "when": "gwas_catalog_lookup"},
+  {"path": "Summary/all_loci.gwas_catalog_overlap.csv", "format": "csv", "columns": ["Lead_SNP", "CHR", "BP", "P", "TOTAL", "NONSIG", "S0.05", "S0.01", "S0.001", "S0.0001", "SP2", "Lead_SNP_Input_ID", "MIN_POS", "MAX_POS", "ANALYSIS", "Lead_SNP_Match_With_Previosuly_Known", "Region_Overlap_With_Previously_Known", "Lead_SNP_Matches_JSON", "Region_Overlap_Matches_JSON", "Lead_SNP_Match_In_Traits_Of_Interest", "Region_Overlap_Match_In_Traits_Of_Interest"], "when": "gwas_catalog_lookup"},
+  {"path": "Summary/gwas_catalog_clumps_lookup_count_summary.txt", "format": "other", "columns": null, "when": "gwas_catalog_lookup"},
+  {"path": "Summary/gwas_catalog_loci_lookup_count_summary.txt", "format": "other", "columns": null, "when": "gwas_catalog_lookup"},
+  {"path": "Clump/Results/<analysis>.clumps.csv", "format": "csv", "columns": ["Lead_SNP", "#CHROM", "POS", "P", "TOTAL", "NONSIG", "S0.05", "S0.01", "S0.001", "S0.0001", "SP2", "Lead_SNP_Input_ID", "MIN_POS", "MAX_POS", "ANALYSIS"], "when": "the analysis has a variant below clump_p1"},
+  {"path": "Clump/Results/<analysis>.loci.csv", "format": "csv", "columns": ["Lead_SNP", "#CHROM", "POS", "P", "TOTAL", "NONSIG", "S0.05", "S0.01", "S0.001", "S0.0001", "SP2", "Lead_SNP_Input_ID", "MIN_POS", "MAX_POS", "ANALYSIS"], "when": "the analysis has a variant below clump_p1"},
+  {"path": "Clump/Output/<analysis>.<chr>.clumps", "format": "other", "columns": ["#CHROM", "POS", "ID", "P", "TOTAL", "NONSIG", "S0.05", "S0.01", "S0.001", "S0.0001", "SP2"], "when": "per clumped chromosome (tab-separated plink2 --clump output; empty when no clump)"},
+  {"path": "Clump/Output/<analysis>.<chr>.log", "format": "other", "columns": null, "when": "per clumped chromosome"},
+  {"path": "Clump/LD/<analysis>.<chr>.vcor", "format": "other", "columns": ["#CHROM_A", "POS_A", "ID_A", "CHROM_B", "POS_B", "ID_B", "UNPHASED_R2"], "when": "per chromosome with clumps (tab-separated plink2 --r2-unphased output)"},
+  {"path": "Plots/<analysis>.loci.png", "format": "png", "columns": null, "when": "the analysis has 1-45 loci"},
+  {"path": "Plots/<analysis>.clumps.png", "format": "png", "columns": null, "when": "the analysis has 1-45 clumps"},
+  {"path": "manifest.json", "format": "json", "columns": null, "when": "every successful run (I/O standard v0 run manifest)"}
+]

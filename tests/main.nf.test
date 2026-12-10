@@ -1,0 +1,38 @@
+nextflow_pipeline {
+    name "plink-clump end to end"
+    script "../main.nf"
+
+    test("core: test profile clumps the planted signals and looks them up in the catalog") {
+        tag "core"
+        when { params { outdir = "$outputDir" } }
+        then {
+            assert workflow.success
+            def manifest = new groovy.json.JsonSlurper().parse(file("$outputDir/manifest.json"))
+            assert manifest.io_standard == 'v0'
+            assert manifest.outputs.find { it.path == 'Summary/all_loci.csv' }?.format == 'csv'
+
+            // every planted region is found: PCSK9 (chr1), TCF7L2 (chr10), APOE (chr19), APOL1 (chr22)
+            // (Lead_SNP is chrN:pos:ref:alt; ANALYSIS is the last column; SP2 holds quoted commas)
+            def loci = path("$outputDir/Summary/all_loci.csv").readLines().drop(1)
+            assert loci.collect { it.tokenize(':')[0] }.toSet() == ['chr1', 'chr10', 'chr19', 'chr22'] as Set
+            assert loci.collect { it.tokenize(',')[-1] }.toSet() == ['EUR_qt1', 'EUR_bt1', 'AFR_bt2'] as Set
+
+            // plots are written for analyses with 1-45 signals
+            ['EUR_qt1.loci', 'EUR_bt1.loci', 'EUR_bt1.clumps', 'AFR_bt2.loci', 'AFR_bt2.clumps'].each {
+                assert file("$outputDir/Plots/${it}.png").exists()
+            }
+
+            assert snapshot(
+                path("$outputDir/Summary/all_analysis_chr_min_pvals.csv"),
+                path("$outputDir/Summary/all_clumps.csv"),
+                path("$outputDir/Summary/all_loci.csv"),
+                path("$outputDir/Summary/all_clumps.gwas_catalog_overlap.csv"),
+                path("$outputDir/Summary/all_loci.gwas_catalog_overlap.csv"),
+                path("$outputDir/Summary/gwas_catalog_clumps_lookup_count_summary.txt"),
+                path("$outputDir/Summary/gwas_catalog_loci_lookup_count_summary.txt"),
+                file("$outputDir/Clump/Results").listFiles().sort { it.name }.collect { path(it.toString()) },
+                file("$outputDir/Clump/LD").listFiles().sort { it.name }.collect { path(it.toString()) }
+            ).match()
+        }
+    }
+}

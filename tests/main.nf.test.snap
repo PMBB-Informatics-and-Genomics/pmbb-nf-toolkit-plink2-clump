@@ -1,0 +1,33 @@
+{
+    "core: test profile clumps the planted signals and looks them up in the catalog": {
+        "content": [
+            "all_analysis_chr_min_pvals.csv:md5,7284b97c3d12032550247ab3dddbe25c",
+            "all_clumps.csv:md5,8ce4d557d1a6459934efab33cec80726",
+            "all_loci.csv:md5,c108f5eba946cffe854d7f17d96c18aa",
+            "all_clumps.gwas_catalog_overlap.csv:md5,4d44ad7a431d503178664ef11a8e73f7",
+            "all_loci.gwas_catalog_overlap.csv:md5,20379e23ad5de75c3711a5ca19bd745c",
+            "gwas_catalog_clumps_lookup_count_summary.txt:md5,d3960446f226004689ea07139cb765d5",
+            "gwas_catalog_loci_lookup_count_summary.txt:md5,09628357c45c9a19c89ac6364ffcbb27",
+            [
+                "AFR_bt2.clumps.csv:md5,06d73e7b14bddd70791f213682bcb1cb",
+                "AFR_bt2.loci.csv:md5,ca60b12b43f307dd2d70ad15aa3c1fbf",
+                "EUR_bt1.clumps.csv:md5,338ae0d8736d2b30cdb5be922acf6cdd",
+                "EUR_bt1.loci.csv:md5,9f875412cf043843b34c8e31301dc11e",
+                "EUR_qt1.clumps.csv:md5,abe6182e5b1e5eb2f7a30a0eb524deb4",
+                "EUR_qt1.loci.csv:md5,da7460770e97fb308340282e22092a31"
+            ],
+            [
+                "AFR_bt2.22.vcor:md5,2676b8740b6a391be08ac260e9390e13",
+                "EUR_bt1.10.vcor:md5,1cfff0ac01f36a9eaed689545fca09ea",
+                "EUR_bt1.19.vcor:md5,1d2de24760e765067a827cefe8aca9eb",
+                "EUR_qt1.1.vcor:md5,1c6c4d40b98b9b8ed4cb23ac99987719",
+                "EUR_qt1.19.vcor:md5,a11d9cebe92be1c5f665a5718b498180"
+            ]
+        ],
+        "meta": {
+            "nf-test": "0.9.2",
+            "nextflow": "24.04.3"
+        },
+        "timestamp": "2026-12-09T21:31:42.655281735"
+    }
+}
