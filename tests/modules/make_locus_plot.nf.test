@@ -1,0 +1,43 @@
+// MAKE_LOCUS_PLOT on hand-made inputs (tests/data/locus_plot): edge cases the end-to-end test data
+// does not reach. The plot is optional, so these runs must succeed whether or not a PNG is written.
+nextflow_process {
+    name "MAKE_LOCUS_PLOT"
+    script "../../modules/make_locus_plot/main.nf"
+    process "MAKE_LOCUS_PLOT"
+
+    test("core: single-variant clumps are plotted") {
+        tag "core"
+        when {
+            params { outdir = "$outputDir" }
+            process {
+                """
+                input[0] = Channel.of(['toy', file('${projectDir}/tests/data/locus_plot/singletons.clumps.csv'),
+                                       [file('${projectDir}/tests/data/locus_plot/chr1.txt')]])
+                input[1] = 'clumps'
+                """
+            }
+        }
+        then {
+            assert process.success
+            assert process.out[0].size() == 1
+        }
+    }
+
+    test("core: clumps weaker than the plot's suggestive line write no plot") {
+        tag "core"
+        when {
+            params { outdir = "$outputDir" }
+            process {
+                """
+                input[0] = Channel.of(['toy', file('${projectDir}/tests/data/locus_plot/weak.clumps.csv'),
+                                       [file('${projectDir}/tests/data/locus_plot/chr1.txt')]])
+                input[1] = 'clumps'
+                """
+            }
+        }
+        then {
+            assert process.success
+            assert process.out[0].isEmpty()
+        }
+    }
+}
