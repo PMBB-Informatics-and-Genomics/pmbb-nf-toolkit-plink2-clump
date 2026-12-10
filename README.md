@@ -1,7 +1,7 @@
-# PLINK Clump
+# PLINK2 Clump
 
-[![CI](https://github.com/PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-plink-clump/actions/workflows/ci.yml/badge.svg)](https://github.com/PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-plink-clump/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-plink-clump)](https://github.com/PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-plink-clump/releases)
+[![CI](https://github.com/PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-plink2-clump/actions/workflows/ci.yml/badge.svg)](https://github.com/PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-plink2-clump/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-plink2-clump)](https://github.com/PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-plink2-clump/releases)
 
 ## Overview
 
@@ -10,7 +10,7 @@ A Nextflow DSL2 pipeline that finds the independent signals in GWAS summary stat
 ## Quick start
 
 ```bash
-nextflow run PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-plink-clump -r vX.Y.Z -profile docker -params-file params.yaml
+nextflow run PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-plink2-clump -r vX.Y.Z -profile docker -params-file params.yaml
 ```
 
 `params.yaml`:
@@ -33,7 +33,8 @@ A full example is the test profile: [`conf/test.config`](conf/test.config) and [
 ## Installation
 
 - [Nextflow](https://www.nextflow.io/) >= 24.04.3
-- Docker or Singularity/Apptainer. The container image is `pennbiobank/plink-clump:<version>`; the version matches the pipeline release tag. It holds PLINK 2 (alpha 6, 2025-01-29), Python 3.12 with pandas, and NEAT-Plots.
+- Docker or Singularity/Apptainer. The container image is `pennbiobank/plink2-clump:<version>`; the version matches the pipeline release tag. It holds PLINK 2, Python 3.12 with pandas, and NEAT-Plots.
+- PLINK: v2.0.0-b.1.4 (bioconda `plink2=2.0.0b1.post4`, pinned in `docker/environment.yml`; image label `org.pmbb.plink.version`). CI and the LPC test runs use this version.
 
 ## Inputs
 
@@ -126,7 +127,7 @@ Every run also writes `manifest.json` to the output directory. It records the pi
 
 ## Profiles and platforms
 
-- `docker`, `singularity`: run every task in `pennbiobank/plink-clump:<version>`.
+- `docker`, `singularity`: run every task in `pennbiobank/plink2-clump:<version>`.
 - `slurm`, `lsf`: generic executors with no queue or account; set those in your own config (`-c`).
 - `test`: the small public test run (below). Combine with a container profile: `-profile test,docker`.
 
@@ -148,13 +149,13 @@ From the workbench `Plink_Clump`: the descriptor table is now `--sumstats_sheet`
 If this pipeline was moved to a new repository or reset (a "swap") and you previously pulled it with Nextflow, the cached copy may be stale. Clear it before running again:
 
 ```bash
-nextflow drop PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-plink-clump
+nextflow drop PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-plink2-clump
 ```
 
 ## Citation
 
-Until a DOI is minted, cite the repository URL and release tag: `https://github.com/PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-plink-clump`, vX.Y.Z. See [CITATION.cff](CITATION.cff). Please also cite PLINK 2 (Chang et al. 2015, *GigaScience* 4:7) and, if you use the lookup, the GWAS Catalog (Cerezo et al. 2025, *Nucleic Acids Res.* 53:D998).
+Until a DOI is minted, cite the repository URL and release tag: `https://github.com/PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-plink2-clump`, vX.Y.Z. See [CITATION.cff](CITATION.cff). Please also cite PLINK 2 (Chang et al. 2015, *GigaScience* 4:7) and, if you use the lookup, the GWAS Catalog (Cerezo et al. 2025, *Nucleic Acids Res.* 53:D998).
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) and the [GitHub releases](https://github.com/PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-plink-clump/releases).
+See [CHANGELOG.md](CHANGELOG.md) and the [GitHub releases](https://github.com/PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-plink2-clump/releases).

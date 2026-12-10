@@ -1,6 +1,6 @@
 #!/usr/bin/env nextflow
 /*
- * pmbb-nf-toolkit-plink-clump
+ * pmbb-nf-toolkit-plink2-clump
  *
  * LD clumping of GWAS summary statistics with plink2 --clump, per analysis and chromosome,
  * against a PLINK LD reference. Clumps are merged into loci (overlapping clumps joined),
@@ -73,7 +73,7 @@ workflow {
     validateParameters()
 
     log.info """\
-        pmbb-nf-toolkit-plink-clump ${workflow.manifest.version}
+        pmbb-nf-toolkit-plink2-clump ${workflow.manifest.version}
         ==================================================
         sumstats_sheet     : ${params.sumstats_sheet}
         chromosome_list    : ${params.chromosome_list}
