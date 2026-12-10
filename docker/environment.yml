@@ -1,0 +1,16 @@
+# Python tools for the bin/ scripts and NEAT-Plots. Pins match pennbiobank/saige 0.1.0, which
+# runs the same NEAT-Plots commit. Keep in sync with docker/smoke.sh.
+name: base
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12.13
+  - numpy=2.4.6
+  - pandas=3.0.3
+  - scipy=1.17.1
+  - matplotlib=3.10.9
+  - seaborn=0.13.2
+  - adjusttext=1.3.0
+  - procps-ng   # `ps`, for Nextflow task metrics
+  - pip
