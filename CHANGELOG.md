@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0](https://github.com/PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-plink2-clump/compare/v0.1.2...v1.0.0) (2026-12-10)
+
+
+### Miscellaneous Chores
+
+* release 1.0.0 ([#6](https://github.com/PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-plink2-clump/issues/6)) ([8ad1271](https://github.com/PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-plink2-clump/commit/8ad12716b7df2aad69c9d00ed93a0830f94cc28a))
+
 ## [0.1.2](https://github.com/PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-plink2-clump-next/compare/v0.1.1...v0.1.2) (2026-12-10)
 
 
