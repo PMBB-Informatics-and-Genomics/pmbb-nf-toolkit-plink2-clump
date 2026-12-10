@@ -144,6 +144,12 @@ The core test clumps three simulated GWAS against the 1000 Genomes panel genotyp
 
 ## Upgrading
 
+From the legacy `pmbb-nf-toolkit-plink-clump` (versions before v1.0.0, now archived as `pmbb-nf-toolkit-plink-clump-legacy`):
+
+- The pipeline was renamed: run `PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-plink2-clump`. The old name now leads to the archived legacy repository, so `nextflow run .../pmbb-nf-toolkit-plink-clump` keeps running the old code. Pin a release with `-r vX.Y.Z`.
+- Free the old copy with `nextflow drop PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-plink-clump` (or delete `~/.nextflow/assets/PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-plink-clump`).
+- The image is `pennbiobank/plink2-clump:<version>`.
+
 From the workbench `Plink_Clump`: the descriptor table is now `--sumstats_sheet` (the old columns still work), `clump_options` and `input_colnames` are flat params (`--clump_p1` ... `--clump_kb`, `--chr_col` ... `--a2_col`) whose column defaults are now the GWAS-SSF names, `my_python`/`my_plink2` are gone (tools come from the container), and Biofilter annotation (`annotate`, `biofilter_*`) was removed. The GWAS Catalog can be a local file (`--gwas_catalog_file`). Outputs go under `--outdir` instead of the launch directory; `Summary/plink_clump_params.json` is replaced by `manifest.json`.
 
 If this pipeline was moved to a new repository or reset (a "swap") and you previously pulled it with Nextflow, the cached copy may be stale. Clear it before running again:
