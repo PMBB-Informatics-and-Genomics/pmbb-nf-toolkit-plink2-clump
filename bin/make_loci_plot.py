@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Signals-only Manhattan plot of the clumps or loci of one analysis (NEAT-Plots).
 
-Each clump/locus is labelled with its lead variant. Writes --out (PNG). With no loci, or more
-than NEAT-Plots can label (MAX_SIGNALS), it prints why and writes nothing: the plot is optional.
+Each clump/locus is labelled with its lead variant. Writes --out (PNG). With no loci whose lead is below
+NEAT-Plots' suggestive line (1e-5), or more than NEAT-Plots can label (MAX_SIGNALS), it prints why and
+writes nothing: the plot is optional.
 """
 import argparse as ap
 import os
@@ -13,6 +14,8 @@ from manhattan_plot import ManhattanPlot
 
 # NEAT-Plots' signal_plot_with_specific exits when asked to label more signals than this.
 MAX_SIGNALS = 45
+# NEAT-Plots' default suggestive line.
+SUGGESTIVE_P = 1e-5
 
 
 def make_parser():
@@ -38,6 +41,16 @@ loci_df = pd.read_csv(args.loci).rename(columns={
 if len(loci_df) == 0:
     print(f'{args.loci}: no clumps or loci; no plot written')
     sys.exit(0)
+# NEAT-Plots draws only signals whose lead is below its suggestive line (clump_p1 can admit weaker
+# leads). Drop the others here, so that a plot with none left is skipped instead of crashing.
+loci_df = loci_df[loci_df['P'] < SUGGESTIVE_P].copy()
+if len(loci_df) == 0:
+    print(f'{args.loci}: no clump or locus has a lead with P < {SUGGESTIVE_P}; no plot written')
+    sys.exit(0)
+# NEAT-Plots gives a signal the variants strictly inside (START, END): widen each region by 1 bp so
+# a single-variant clump (START == END) keeps its lead.
+loci_df['START'] = loci_df['START'] - 1
+loci_df['END'] = loci_df['END'] + 1
 if len(loci_df) > MAX_SIGNALS:
     print(f'{args.loci}: {len(loci_df)} signals, more than NEAT-Plots can label ({MAX_SIGNALS}); no plot written')
     sys.exit(0)
