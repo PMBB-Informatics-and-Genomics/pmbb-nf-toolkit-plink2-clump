@@ -4,5 +4,5 @@ description: LD clumping of GWAS summary statistics with PLINK 2, merged into lo
 image: pennbiobank/plink2-clump
 platforms_tested: [local-docker]
 io_standard: v0
-doi: null
-zenodo_concept_id: null
+doi: 10.5281/zenodo.25071941
+zenodo_concept_id: 25071941
