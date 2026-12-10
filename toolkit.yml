@@ -1,7 +1,7 @@
-display_name: PLINK Clump
+display_name: PLINK2 Clump
 category: post-gwas     # phenotyping | association | meta-analysis | prs | annotation | heritability | post-gwas
 description: LD clumping of GWAS summary statistics with PLINK 2, merged into loci, with locus plots and an optional GWAS Catalog lookup.
-image: pennbiobank/plink-clump
+image: pennbiobank/plink2-clump
 platforms_tested: [local-docker]
 io_standard: v0
 doi: null

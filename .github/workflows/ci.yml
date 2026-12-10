@@ -13,6 +13,6 @@ jobs:
   ci:
     uses: PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-actions/.github/workflows/ci.yml@v1
     with:
-      image: pennbiobank/plink-clump
+      image: pennbiobank/plink2-clump
       extended: ${{ github.event_name == 'schedule' || inputs.extended == true || contains(github.event.pull_request.labels.*.name, 'extended-tests') }}
     secrets: inherit

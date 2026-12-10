@@ -12,5 +12,6 @@ dependencies:
   - matplotlib=3.10.9
   - seaborn=0.13.2
   - adjusttext=1.3.0
+  - plink2=2.0.0b1.post4   # PLINK v2.0.0-b.1.4; same pin as plink2-gwas and plink2-score
   - procps-ng   # `ps`, for Nextflow task metrics
   - pip

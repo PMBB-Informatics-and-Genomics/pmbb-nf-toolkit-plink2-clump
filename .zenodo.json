@@ -1,5 +1,5 @@
 {
-  "title": "pmbb-nf-toolkit-plink-clump",
+  "title": "pmbb-nf-toolkit-plink2-clump",
   "description": "Nextflow pipeline that LD-clumps GWAS summary statistics with PLINK 2 against a PLINK reference panel, merges overlapping clumps into loci, plots them and optionally looks them up in the NHGRI-EBI GWAS Catalog. Part of the PMBB nf-toolkit.",
   "upload_type": "software",
   "creators": [
@@ -25,7 +25,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-plink-clump",
+      "identifier": "https://github.com/PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-plink2-clump",
       "relation": "isSupplementTo",
       "scheme": "url"
     }
