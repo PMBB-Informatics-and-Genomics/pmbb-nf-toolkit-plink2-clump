@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-plink-clump/main/nextflow_schema.json",
-  "title": "pmbb-nf-toolkit-plink-clump parameters",
+  "$id": "https://raw.githubusercontent.com/PMBB-Informatics-and-Genomics/pmbb-nf-toolkit-plink2-clump/main/nextflow_schema.json",
+  "title": "pmbb-nf-toolkit-plink2-clump parameters",
   "description": "LD clumping of GWAS summary statistics with PLINK 2, locus definition, locus plots and an optional GWAS Catalog lookup.",
   "type": "object",
   "$defs": {

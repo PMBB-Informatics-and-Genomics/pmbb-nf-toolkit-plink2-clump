@@ -6,7 +6,7 @@
   "initial-version": "0.1.0",
   "packages": {
     ".": {
-      "package-name": "pmbb-nf-toolkit-plink-clump",
+      "package-name": "pmbb-nf-toolkit-plink2-clump",
       "extra-files": [
         "nextflow.config"
       ]

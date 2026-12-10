@@ -1,4 +1,4 @@
-# pmbb-nf-toolkit-plink-clump
+# pmbb-nf-toolkit-plink2-clump
 
 ## Contract
 - Every process: one resource label (process_single|low|medium|high|long|high_memory) and a `stub:` block.
